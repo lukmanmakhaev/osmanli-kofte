@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f0ebe4">
+<meta name="color-scheme" content="light">
+<title>Osmanlı Köfte: меню</title>
+<link rel="icon" href="img/lale.svg">
+<link rel="preload" href="fonts/cormorant-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+  <div class="lang"></div>
+  <a class="top-logo" href="#top" data-label="toTop" aria-label="Osmanlı Köfte, в начало"></a>
+  <button class="pill basket" type="button" aria-haspopup="dialog" hidden><span data-say="cart">Корзина</span><span class="count">0</span></button>
+</header>
+
+<div class="hero" id="top">
+  <svg class="lale" viewBox="-250 0 500 560" aria-hidden="true"></svg>
+  <h1 class="word"></h1>
+  <div class="tugra"></div>
+  <div class="lead">
+    <p class="slogan" data-say="slogan">Турецкая кухня в Грозном</p>
+    <p class="how"></p>
+    <div class="go"><a class="pill" href="#menu" data-say="openMenu">Открыть меню</a><a class="pill line" href="#kontakty" data-say="find">Как нас найти</a></div>
+  </div>
+  <p class="side" lang="tr" aria-hidden="true">TÜRK MUTFAĞI</p>
+</div>
+
+<div class="close-up">
+  <h2 data-say="closeUp">Osmanlı Köfte вблизи</h2>
+  <p data-say="closeUpText">Кефте, кебап, пиде и лахмаджун крупным планом. Следите за нами в Instagram.</p>
+  <div class="insta"></div>
+  <div class="frame"><div class="film">
+    <div class="shots"></div>
+    <a class="chip" target="_blank" rel="noopener"></a>
+    <button class="pause" type="button" aria-label="Остановить показ"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="p1" d="M8 5v14M16 5v14"/><path class="p2" d="M8 5l11 7-11 7z"/></svg></button>
+    <p class="caption"></p>
+    <span class="run" aria-hidden="true"></span>
+  </div></div>
+</div>
+
+<nav class="tabs" id="menu" data-label="sections" aria-label="Разделы меню"></nav>
+<main></main>
+<noscript><p class="foot">Чтобы увидеть меню, включите JavaScript в браузере.</p></noscript>
+
+<footer id="kontakty">
+  <h2 data-say="find">Как нас найти</h2>
+  <ul class="contacts"></ul>
+  <div class="map" hidden></div>
+  <img class="skyline" src="img/istanbul-liniya.svg" width="868" height="178" alt="" loading="lazy">
+  <div class="end-logo"></div>
+  <div class="lang"></div>
+  <p class="draft"></p>
+</footer>
+
+<dialog id="dish" tabindex="-1" autofocus aria-labelledby="dish-name">
+  <button class="close" type="button" data-label="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="stage"><img alt=""></div>
+  <div class="dish-text">
+    <div class="dish-head"><h2 id="dish-name"></h2><p class="price"></p></div>
+    <p class="note"></p><p class="about"></p>
+    <div class="order" hidden></div>
+  </div>
+</dialog>
+<dialog id="cart" tabindex="-1" autofocus aria-labelledby="cart-title">
+  <button class="close" type="button" data-label="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="cart-body">
+    <h2 id="cart-title" data-say="cart">Корзина</h2>
+    <div class="sent" role="status" hidden>
+      <p data-say="sentAsk">Заказ отправлен в WhatsApp?</p>
+      <div><button class="pill yes" type="button" data-say="sentYes">Да, очистить</button><button class="pill line no" type="button" data-say="sentNo">Ещё нет</button></div>
+    </div>
+    <p class="cart-empty" data-say="empty">Пока пусто. Добавьте блюда кнопкой «+».</p>
+    <ul class="lines"></ul>
+    <label class="wish"><span data-say="wish">Комментарий к заказу</span><textarea data-hint="wishHint" rows="2" maxlength="300" placeholder="Например, прожарка и гарнир к стейку"></textarea></label>
+    <button class="clear" type="button" data-say="clear">Очистить корзину</button>
+  </div>
+  <div class="checkout">
+    <p class="total"><span data-say="total">Итого</span><span class="price"></span></p>
+    <a class="pill send" target="_blank" rel="noopener"></a>
+    <p class="hint" data-say="sendHint">Откроется WhatsApp с готовым текстом. Останется нажать «Отправить».</p>
+  </div>
+</dialog>
+
+<script src="menu.js?v=10"></script>
+<script src="lang.js?v=10"></script>
+<script src="logo.js?v=10"></script>
+<script src="app.js?v=10"></script>
+</body>
+</html>

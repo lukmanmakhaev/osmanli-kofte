@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="132" height="190" viewBox="0 0 132 190" fill="none" stroke="#cdb3aa" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">
+<defs><g id="t"><path d="M0 34C-17 34-27 20-24 2c3 4 7 7 11 9 1-12 6-24 13-34 7 10 12 22 13 34 4-2 8-5 11-9 3 18-7 32-24 32z"/><path d="M-13 11c0 9 4 17 13 23 9-6 13-14 13-23"/><path d="M0 34v15M0 49c-7-1-13-5-16-12 8 0 14 4 16 12zM0 49c7-1 13-5 16-12-8 0-14 4-16 12z"/></g>
+<g id="o"><path d="M0-95C5-58 66-46 66 0S5 58 0 95C-5 58-66 46-66 0S-5-58 0-95z"/><path d="M0-76C8-46 56-36 56 0S8 46 0 76C-8 46-56 36-56 0S-8-46 0-76z"/></g></defs>
+<use xlink:href="#o" x="66" y="95"/><use xlink:href="#t" x="66" y="87"/>
+<use xlink:href="#t" x="0" y="-8"/><use xlink:href="#t" x="132" y="-8"/><use xlink:href="#t" x="0" y="182"/><use xlink:href="#t" x="132" y="182"/></svg>
