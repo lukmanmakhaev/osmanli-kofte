@@ -214,7 +214,7 @@ MENU.sections.forEach((s, n) => {
       img.decoding = "async";
       img.alt = "";
       img.width = img.height = 214;
-      img.sizes = shown.length === 1 ? "(min-width: 500px) 330px, 68vw" : "(min-width: 550px) 214px, 39vw";
+      img.sizes = shown.length === 1 ? "(min-width: 1024px) 400px, (min-width: 500px) 330px, 68vw" : "(min-width: 1024px) 330px, (min-width: 550px) 214px, 39vw";
       img.srcset = `img/${item.photo}.webp 560w, img/${item.photo}@l.webp 1100w`;
       img.src = `img/${item.photo}.webp`;
       b.append(img);
