@@ -73,6 +73,22 @@ const WORDS = [
   ["Минеральная вода", "Maden Suyu", "Mineral Water"],
   ["Стом 0,5 ПЭТ", "Stom 0,5 PET", "Stom 0.5 PET"],
   ["Чиасср", "Chiassr", "Chiassr"],                                      // ПРОВЕРИТЬ: так в прайсе
+  /* Добавлены из таблицы «Цены блюд» */
+  ["Лахмаджун острый", "Acılı Lahmacun", "Spicy Lahmacun"],
+  ["Крылышки куриные", "Tavuk Kanat", "Chicken Wings"],
+  ["Кокосовая паста", "Hindistan Cevizi Ezmesi", "Coconut Spread"],
+  ["Арахисовая паста", "Fıstık Ezmesi", "Peanut Butter"],
+  ["Пирог карамельный", "Karamelli Turta", "Caramel Pie"],
+  ["Сан-Себастьян", "San Sebastian", "San Sebastian"],
+  ["Малиновый тарт", "Frambuazlı Tart", "Raspberry Tart"],
+  ["Чай зелёный", "Yeşil Çay", "Green Tea"],
+  ["Чай «Дикая вишня»", "Yabani Vişne Çayı", "Wild Cherry Tea"],
+  ["Чай «Граф Орлов»", "Kont Orlov Çayı", "Count Orlov Tea"],
+  ["Чай с чабрецом", "Kekikli Çay", "Thyme Tea"],
+  ["Чай «Улыбка гейши»", "Geyşa Gülüşü Çayı", "Geisha’s Smile Tea"],
+  ["Чай «Чёрный принц»", "Kara Prens Çayı", "Black Prince Tea"],
+  ["Чай «Лев»", "Aslan Çayı", "Lion Tea"],
+  ["Чай «Брызги шампанского»", "Şampanya Damlaları Çayı", "Champagne Splash Tea"],
 
   /* Виды */
   ["Урфа", "Urfa", "Urfa"],
@@ -91,6 +107,7 @@ const WORDS = [
   ["белая черешня", "Beyaz kiraz", "White cherry"],
   ["клубника", "Çilek", "Strawberry"],
   ["чёрный тутовник", "Karadut", "Black mulberry"],
+  ["белый тутовник", "Beyaz dut", "White mulberry"],
   ["кокос", "Hindistan cevizi", "Coconut"],
   ["грецкий орех", "Ceviz", "Walnut"],
   ["персик", "Şeftali", "Peach"],
@@ -101,7 +118,7 @@ const WORDS = [
   ["Турецкий или мененгич", "Türk kahvesi veya menengiç", "Turkish or menengiç"],
   ["Порция 2 шт.", "Porsiyon 2 adet.", "2 pieces per portion."],
   ["120 г, с шоколадной стружкой или сиропом", "120 g, çikolata parçacıklı veya şuruplu", "120 g, with chocolate shavings or syrup"],
-  ["Инжир, белая черешня, клубника, чёрный тутовник, кокос, грецкий орех или персик", "İncir, beyaz kiraz, çilek, karadut, hindistan cevizi, ceviz veya şeftali", "Fig, white cherry, strawberry, black mulberry, coconut, walnut or peach"],
+  ["Инжир, белая черешня, клубника, чёрный тутовник, белый тутовник, кокос, грецкий орех или персик", "İncir, beyaz kiraz, çilek, karadut, beyaz dut, hindistan cevizi, ceviz veya şeftali", "Fig, white cherry, strawberry, black mulberry, white mulberry, coconut, walnut or peach"],
   ["350 г. Сочный, нежный кусок мяса, идеально приготовленный до желаемой степени прожарки, с богатым вкусом и ароматной корочкой. Гарнир: фри или картошка по-деревенски.",
     "350 g. İstediğiniz derecede pişirilmiş, sulu ve yumuşak et; zengin lezzetli, dışı mis kokulu ve kızarmış. Garnitür: patates kızartması veya elma dilim patates.",
     "350 g. Juicy, tender meat cooked to your preferred doneness, with a rich taste and a fragrant crust. Side: French fries or potato wedges."],
@@ -222,10 +239,11 @@ for (const s of MENU.sections) {
   s.nav = word(s.nav);
   for (const i of s.items) {
     i.ru = i.name;
-    i.name = word(i.name);
+    const own = key => (LANG !== "ru" && i.words && i.words[key] && i.words[key][LANG]) || word(i[key]);   // перевод из Google Таблицы важнее словаря
+    i.name = own("name");
+    i.note = own("note");
+    i.about = own("about");
     i.group = word(i.group);
-    i.note = word(i.note);
-    i.about = word(i.about);
     if (i.weight && LANG !== "ru") i.weight = i.weight.replace(/ г$/, " g");
     if (i.kinds) {
       i.units = i.kinds.map(k => {

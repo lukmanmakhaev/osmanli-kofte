@@ -256,3 +256,8 @@ dialog:focus { outline: none; }
 .top.on .lang { opacity: 0; visibility: hidden; }
 .end-logo p { margin-top: 6px; text-align: center; font-weight: 500; font-size: 14px; color: var(--wine); }
 footer .lang { justify-content: center; margin-top: 22px; }
+
+/* Пока меню ждёт Google Таблицу: пустой фон, а через полсекунды бегущая черта */
+.zhdem body > * { visibility: hidden; }
+.zhdem::after { content: ""; position: fixed; left: 50%; top: 50%; width: 72px; height: 2px; margin-left: -36px; background: var(--wine); opacity: 0; animation: zhdem 1.1s .5s ease-in-out infinite alternate; }
+@keyframes zhdem { from { opacity: .15; transform: scaleX(.3); } to { opacity: .8; transform: scaleX(1); } }
