@@ -218,6 +218,11 @@ MENU.sections.forEach((s, n) => {
       img.srcset = `img/${item.photo}.webp 560w, img/${item.photo}@l.webp 1100w`;
       img.src = `img/${item.photo}.webp`;
       b.append(img);
+      /* Подпись под фото видна только на компьютере; имя и цена уже есть в списке и в названии кнопки */
+      const cap = el("span", "cap");
+      cap.setAttribute("aria-hidden", "true");
+      cap.append(el("span", "", tidy(item.name)), el("span", "", money(item.price)));
+      b.append(cap);
       strip.append(b);
     }
     sec.append(strip);
